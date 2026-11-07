@@ -65,8 +65,6 @@
       <img src="src/projects/driveletics/pages/12.jpg?v=5" alt="A/B 实验" width="1920" height="1080" loading="lazy" decoding="async" />
       <img src="src/projects/driveletics/pages/13.jpg?v=5" alt="验证结果" width="1920" height="1080" loading="lazy" decoding="async" />
       <img src="src/projects/driveletics/pages/14.jpg?v=5" alt="总结与反思" width="1920" height="1080" loading="lazy" decoding="async" />
-      <!-- last page: the project video -->
-      <video class="detail-video" src="src/projects/driveletics/driveletics.mp4" poster="src/projects/driveletics/poster.jpg" width="1280" height="720" controls preload="metadata" playsinline aria-label="Driveletics 项目视频"></video>
     </div>
 
     <div class="detail-end">
@@ -80,24 +78,6 @@
       </a>
     </div>
   </main>
-  <script>
-    // background music pauses while the video plays and resumes afterwards if the sound switch is still on
-    (function () {
-      var video = document.querySelector(".detail-video");
-      var toggle = document.querySelector(".detail-sound");
-      function music() { return document.querySelector("body > audio"); }
-      video.addEventListener("play", function () {
-        var a = music();
-        if (a && !a.paused) a.pause();
-      });
-      function resume() {
-        var a = music();
-        if (a && toggle && toggle.getAttribute("aria-pressed") === "true") a.play().catch(function () {});
-      }
-      video.addEventListener("pause", resume);
-      video.addEventListener("ended", resume);
-    })();
-  </script>
 </body>
 
 </html>
