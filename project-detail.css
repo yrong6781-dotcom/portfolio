@@ -164,6 +164,13 @@ body {
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
 
+/* pages that came from a narrow screenshot: cap them at their own width so they stay sharp */
+.detail-pages > img.is-native {
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
 /* entering from a project card: the card cover morphs into the first page (view-transition-name set inline) */
 @view-transition {
   navigation: auto;

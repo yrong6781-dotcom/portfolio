@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- keep the portfolio out of search results: only people with the link should find it -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#11111b" />
+  <title>车载 HMI 场景视觉设计 | Rong Yan</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="src/png/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="src/png/favicon-192.png" />
+  <link rel="apple-touch-icon" href="src/png/apple-touch-icon.png" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" />
+  <link rel="stylesheet" href="project-detail.css?v=16" />
+  <script>
+    // zoom the first page in when the browser did not morph it from the project card
+    (function () {
+      var root = document.documentElement;
+      if ("onpagereveal" in window) {
+        window.addEventListener("pagereveal", function (e) {
+          if (!e.viewTransition) {
+            root.classList.add("enter-zoom");
+            return;
+          }
+          // a skipped transition rejects these promises, which is expected
+          e.viewTransition.ready.catch(function () {});
+          e.viewTransition.finished.catch(function () {});
+        }, { once: true });
+      } else {
+        root.classList.add("enter-zoom");
+      }
+    })();
+  </script>
+  <script src="project-detail.js?v=6" defer></script>
+  <script src="site-extras.js?v=4" defer></script>
+</head>
+
+<body>
+  <header class="detail-bar">
+    <a class="detail-back" href="index.html#projects" aria-label="Back to projects">&#8592; &#60;/Projects&#62;</a>
+    <div class="detail-bar-right">
+      <div class="detail-bar-info">
+        <span class="detail-bar-title">车载 HMI 场景视觉设计</span>
+        <span class="detail-bar-meta">视觉设计 · AI 辅助 · 3D 场景</span>
+      </div>
+      <button class="detail-sound" type="button" aria-pressed="false" aria-label="打开背景音乐"></button>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <!-- Detail page images, stacked top to bottom -->
+    <div class="detail-pages">
+      <img src="src/projects/hmiscene/01.jpg?v=3" alt="项目介绍 · AI 正在成为设计流程的新常态" width="1920" height="1137" style="view-transition-name: hmiscene-cover" />
+      <img src="src/projects/hmiscene/02.jpg?v=3" alt="创意说明 · 3D 建模风格的车机 HMI" width="1920" height="1420" decoding="async" />
+      <img src="src/projects/hmiscene/03.jpg?v=3" alt="建立场景 · 用 Midjourney 快速搭建前期视觉探索" width="1920" height="2111" loading="lazy" decoding="async" />
+      <img src="src/projects/hmiscene/04.jpg?v=3" alt="场景拼装法 · 背景场景 + 车机主体 + 模式主体物" width="1920" height="854" loading="lazy" decoding="async" />
+      <img src="src/projects/hmiscene/05.jpg?v=3" alt="场景背景 · 风格统一、视野开阔的背景生成" width="1920" height="1847" loading="lazy" decoding="async" />
+      <img src="src/projects/hmiscene/06.jpg?v=3" alt="模式配件 · 不复杂、不圆润稚嫩的建模风格" width="1920" height="968" loading="lazy" decoding="async" />
+      <img class="is-native" src="src/projects/hmiscene/07.jpg?v=3" alt="口令与拼接 · 提炼通用口令，场景图 + 主体物 + 口令" width="1491" height="2508" loading="lazy" decoding="async" />
+      <img class="is-native" src="src/projects/hmiscene/08.jpg?v=3" alt="页面展示 · 首页设计与导航界面" width="1370" height="3278" loading="lazy" decoding="async" />
+      <img src="src/projects/hmiscene/09.jpg?v=3" alt="页面展示 · 音乐界面与设置界面" width="1920" height="3021" loading="lazy" decoding="async" />
+      <img src="src/projects/hmiscene/10.jpg?v=3" alt="页面展示 · 白天模式" width="1920" height="1302" loading="lazy" decoding="async" />
+      <img class="is-native" src="src/projects/hmiscene/11.jpg?v=3" alt="页面展示 · 白天模式全流程" width="1216" height="3382" loading="lazy" decoding="async" />
+      <img src="src/projects/hmiscene/12.jpg?v=3" alt="全量页面" width="1920" height="2367" loading="lazy" decoding="async" />
+    </div>
+
+    <div class="detail-end">
+      <a class="detail-back" href="index.html#projects">&#8592; Back to projects</a>
+    </div>
+  </main>
+</body>
+
+</html>
