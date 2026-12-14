@@ -747,7 +747,13 @@ a { color: inherit; }
     content: "";
   }
 
-  .case-mobile-trip-markers,
+  .case-mobile-trip-markers {
+    display: block;
+    width: min(100%, 38rem);
+    height: auto;
+    margin: 1.2rem auto;
+  }
+
   .case-mobile-trip-feedback {
     margin-block: 1.2rem;
     padding: .9rem 1rem 1rem;
@@ -756,12 +762,8 @@ a { color: inherit; }
     color: #141410;
   }
 
-  .case-mobile-trip-markers h3,
   .case-mobile-trip-feedback h3 { margin: 0 0 .5rem; color: inherit; }
 
-  .case-mobile-trip-markers > div { display: flex; justify-content: space-around; gap: 1rem; }
-  .case-mobile-trip-markers figure { margin: 0; text-align: center; font-size: .85rem; }
-  .case-mobile-trip-markers img { display: block; width: 2.7rem; height: 2.7rem; }
   .case-mobile-trip-feedback > img { display: block; width: min(100%, 21rem); margin-inline: auto; }
 
   .case-mobile-trip-feedback .case-trip-feedback-line {
