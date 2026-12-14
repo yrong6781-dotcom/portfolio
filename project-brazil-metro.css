@@ -520,9 +520,13 @@ a { color: inherit; }
   .case-pain-card--2 { --drop-delay: .52s; }
   .case-pain-card--3 { --drop-delay: .66s; }
 
-  .case-pain-motion.case-pain-question-in .case-pain-question,
-  .case-pain-motion .case-pain-question:focus-within {
-    animation: case-question-up .72s cubic-bezier(.16, .84, .3, 1) both;
+  .case-pain-motion.case-pain-question-in :is(.case-next-strategy, .case-next-strategy-icon,
+                                              .case-next-strategy--mobile) {
+    animation: case-arrow-pull .86s cubic-bezier(.2, .76, .32, 1) both;
+  }
+
+  .case-pain-motion.case-pain-question-in .case-pain-question {
+    animation: case-question-up .94s cubic-bezier(.16, .84, .3, 1) .14s both;
   }
 
   @keyframes case-slide-from-left {
@@ -563,16 +567,26 @@ a { color: inherit; }
     100% { opacity: 1; translate: 0; rotate: none; }
   }
 
+  @keyframes case-arrow-pull {
+    0% { translate: 0; }
+    34% { translate: 0 clamp(30px, 5.6vh, 54px); }
+    70% { translate: 0 -8px; }
+    100% { translate: 0; }
+  }
+
   @keyframes case-question-up {
-    from { opacity: 0; translate: 0 48px; }
-    to { opacity: 1; translate: 0; }
+    0% { opacity: 0; translate: 0 clamp(138px, 22vh, 265px); }
+    78% { opacity: 1; translate: 0 -8px; }
+    100% { opacity: 1; translate: 0; }
   }
 }
 
 @media (max-width: 767px) {
-  :is(.case-section--strategy, .case-section--discovery) .case-reading { overflow: clip; }
+  :is(.case-section--strategy, .case-section--discovery, .case-section--routes) .case-reading {
+    overflow: clip;
+  }
 
-  .case-reading :is(.case-discovery-before, .case-discovery-category) {
+  .case-reading :is(.case-discovery-before, .case-discovery-category, .case-thumb.case-routes-intro) {
     grid-column: 1 / -1;
   }
 
@@ -676,4 +690,91 @@ a { color: inherit; }
   .case-reading .case-discovery-panel { --cue-delay: .5s; }
   .case-reading .case-discovery-category { --cue-delay: .64s; }
   .case-reading .case-discovery-promotion { --cue-delay: .82s; }
+}
+
+.case-art .case-route-bubble {
+  position: absolute;
+  inset: calc(1655 * var(--case-unit)) 0 auto calc(-4 * var(--case-unit));
+  height: calc(424.426 * var(--case-unit));
+}
+
+.case-art .case-route-bubble-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.case-art .case-route-bubble-avatar {
+  position: absolute;
+  top: calc(91 * var(--case-unit));
+  left: calc(634 * var(--case-unit));
+  width: calc(141 * var(--case-unit));
+  height: calc(148 * var(--case-unit));
+}
+
+.case-art .case-route-bubble-text {
+  position: absolute;
+  top: calc(120 * var(--case-unit));
+  left: calc(826 * var(--case-unit));
+  color: #000;
+  font: 900 calc(64 * var(--case-unit)) / normal var(--case-heading);
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .case-reading .case-route-bubble {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    min-height: 7rem;
+    margin-top: 1.4rem;
+    padding: .65rem .75rem 1.4rem;
+    background: url("src/projects/brazil-metro/5278e0d8aa17f3fa.svg") no-repeat center / 100% 100%;
+  }
+
+  .case-reading .case-route-bubble-text {
+    margin: 0;
+    color: #111;
+  }
+
+  .case-reading .case-route-bubble-avatar { object-fit: contain; }
+  .case-reading .case-next-strategy--mobile { margin-bottom: .9rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-routes-intro {
+    --cue-delay: .12s;
+    --cue-y: 34px;
+  }
+
+  .case-routes-images {
+    --cue-delay: .82s;
+    --cue-duration: .62s;
+    --cue-x: 64px;
+  }
+
+  .case-routes-detail {
+    --cue-delay: 1.53s;
+    --cue-y: 18px;
+  }
+
+  .reveal-ready .case-route-bubble { opacity: 0; }
+
+  .case-route-bubble.is-cue-visible {
+    animation: case-route-bubble-drop .93s cubic-bezier(.18, .74, .32, 1) both;
+  }
+
+  @keyframes case-route-bubble-drop {
+    0% { opacity: 0; translate: 0 clamp(-260px, -25vh, -145px); }
+    64% { opacity: 1; translate: 0 22px; }
+    83% { translate: 0 -9px; }
+    100% { opacity: 1; translate: 0; }
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .case-reading .case-routes-images { --cue-delay: .44s; }
+  .case-reading .case-routes-detail { --cue-delay: .74s; }
 }

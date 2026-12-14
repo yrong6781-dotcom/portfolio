@@ -8,9 +8,9 @@
   <meta name="description" content="围绕巴西 Salvador 的公共交通场景，优化 99 App 的路线选择、地铁购票和扫码乘车体验。">
   <title>滴滴巴西地铁购票体验设计 | Rong Yan</title>
   <link rel="icon" href="src/png/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="stylesheet" href="project-brazil-metro.css?v=3">
+  <link rel="stylesheet" href="project-brazil-metro.css?v=4">
   <script src="project-detail.js?v=6" defer></script>
-  <script src="project-brazil-metro.js?v=3" defer></script>
+  <script src="project-brazil-metro.js?v=4" defer></script>
 </head>
 <body class="brazil-case">
   <a class="case-skip" href="#case-main">跳到项目正文</a>
@@ -499,9 +499,9 @@
           <article class="case-pain-card case-pain-card--1" data-pain-drop="1"><h3>新业务曝光不足</h3><p>原有购票入口隐蔽，难以感知</p></article>
           <article class="case-pain-card case-pain-card--2" data-pain-drop="2"><h3>服务链路缺乏协同</h3><p>路线、购票、乘车未形成连贯的服务</p></article>
           <article class="case-pain-card case-pain-card--3" data-pain-drop="3"><h3>体验竞争力弱</h3><p>公共交通路线详情与实时出行信息有待完善</p></article>
-        </div><p class="case-pain-question" data-pain-question>如何让用户更容易<strong>发现公共交通</strong>、更高效地完成出行决策，并<strong>提高购票转化率？</strong>
-          <a class="case-next-strategy--mobile" href="#strategy" aria-label="继续到设计策略">↓</a>
-        </p>
+        </div>
+        <a class="case-next-strategy--mobile" href="#strategy" aria-label="继续到设计策略">↓</a>
+        <p class="case-pain-question" data-pain-question>如何让用户更容易<strong>发现公共交通</strong>、更高效地完成出行决策，并<strong>提高购票转化率？</strong></p>
       </div>
     </section>
 
@@ -858,7 +858,7 @@
     <section class="case-section case-section--routes" id="routes" aria-label="路线选择页">
       <div class="case-stage">
         <div data-node-id="148:387" data-name="Frame 1 / Orange Background" class="case-art" style="--gradient: to bottom; --from-stop: 72.596%; --from: #000; position: relative; width: 100%; height: 100%; --to: #66666600; background-image: linear-gradient(var(--gradient), var(--from) var(--from-stop, 0%), var(--to) var(--to-stop, 100%)); --art-height: 2079">
-          <div data-node-id="169:404" style="position: absolute; --gradient: to bottom; --from: #fd0; height: calc(957 * var(--case-unit)); left: calc(10 * var(--case-unit)); overflow: clip; border-radius: calc(45 * var(--case-unit)); --to: #fff9d4; --to-stop: 85.096%; top: calc(455 * var(--case-unit)); width: calc(665 * var(--case-unit)); background-image: linear-gradient(var(--gradient), var(--from) var(--from-stop, 0%), var(--to) var(--to-stop, 100%))">
+          <div data-node-id="169:404" class="case-cue case-routes-intro" style="position: absolute; --gradient: to bottom; --from: #fd0; height: calc(957 * var(--case-unit)); left: calc(10 * var(--case-unit)); overflow: clip; border-radius: calc(45 * var(--case-unit)); --to: #fff9d4; --to-stop: 85.096%; top: calc(455 * var(--case-unit)); width: calc(665 * var(--case-unit)); background-image: linear-gradient(var(--gradient), var(--from) var(--from-stop, 0%), var(--to) var(--to-stop, 100%))">
             <div data-node-id="169:401" data-name="Rectangle" style="position: absolute; inset: 12.54% 10.79% -0.04% -15.79%">
               <div class="case-art-hit" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
                 <button type="button" class="case-art-trigger" data-figure="src/projects/brazil-metro/d8d5a75794fe62f3.png" data-caption="路线选择页 · 购票入口" aria-label="放大查看：路线选择页 · 购票入口">
@@ -887,54 +887,57 @@
           <div data-node-id="148:395" style="position: absolute; height: calc(681 * var(--case-unit)); left: calc(1348 * var(--case-unit)); top: calc(253 * var(--case-unit)); width: calc(501 * var(--case-unit))">
             <img alt="" src="src/projects/brazil-metro/19c824f92c691dbc.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
           </div>
-          <p data-node-id="169:407" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 500; line-height: 0; left: calc(747 * var(--case-unit)); font-style: normal; color: #bababa; font-size: calc(0 * var(--case-unit)); top: calc(615 * var(--case-unit)); width: calc(1074 * var(--case-unit))"><span style="font-family: var(--case-body); font-weight: 400; line-height: normal; font-size: calc(32 * var(--case-unit))">同时，弱化复杂的路线选择操作，根据用户持票状态动态展示购票与用票入口，</span><span style="font-family: var(--case-body); font-weight: 400; line-height: normal; font-size: calc(32 * var(--case-unit))">降低出行决策成本，</span><span style="line-height: normal; font-size: calc(32 * var(--case-unit)); color: #fff">缩短购票链路，促进业务转化</span><span style="font-family: var(--case-body); font-weight: 400; line-height: normal; font-size: calc(32 * var(--case-unit))">。</span></p>
-          <p data-node-id="169:461" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 500; line-height: 0; left: calc(61 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(287 * var(--case-unit)); width: calc(1788 * var(--case-unit))"><span style="font-family: var(--case-body); font-weight: 400; line-height: normal; color: #bababa">通过默认推荐最优出行路线，结合地图可视化呈现地铁线路，并清晰展示预计到达时间、出行耗时、乘坐站数等核心信息，</span><span style="line-height: normal">帮助用户快速完成路线决策。</span></p>
-          <div data-node-id="157:1578" style="position: absolute; background-color: #fd0; height: calc(73 * var(--case-unit)); left: calc(1563 * var(--case-unit)); top: calc(1088 * var(--case-unit)); width: calc(4 * var(--case-unit))"></div>
-          <div data-node-id="157:3112" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: 0; left: calc(1580 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: #fff; top: calc(1096 * var(--case-unit)); white-space: nowrap">
+          <p data-node-id="169:407" class="case-cue case-routes-detail" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 500; line-height: 0; left: calc(747 * var(--case-unit)); font-style: normal; color: #bababa; font-size: calc(0 * var(--case-unit)); top: calc(615 * var(--case-unit)); width: calc(1074 * var(--case-unit))"><span style="font-family: var(--case-body); font-weight: 400; line-height: normal; font-size: calc(32 * var(--case-unit))">同时，弱化复杂的路线选择操作，根据用户持票状态动态展示购票与用票入口，</span><span style="font-family: var(--case-body); font-weight: 400; line-height: normal; font-size: calc(32 * var(--case-unit))">降低出行决策成本，</span><span style="line-height: normal; font-size: calc(32 * var(--case-unit)); color: #fff">缩短购票链路，促进业务转化</span><span style="font-family: var(--case-body); font-weight: 400; line-height: normal; font-size: calc(32 * var(--case-unit))">。</span></p>
+          <p data-node-id="169:461" class="case-cue case-routes-intro" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 500; line-height: 0; left: calc(61 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(287 * var(--case-unit)); width: calc(1788 * var(--case-unit))"><span style="font-family: var(--case-body); font-weight: 400; line-height: normal; color: #bababa">通过默认推荐最优出行路线，结合地图可视化呈现地铁线路，并清晰展示预计到达时间、出行耗时、乘坐站数等核心信息，</span><span style="line-height: normal">帮助用户快速完成路线决策。</span></p>
+          <div data-node-id="157:1578" class="case-cue case-routes-detail" style="position: absolute; background-color: #fd0; height: calc(73 * var(--case-unit)); left: calc(1563 * var(--case-unit)); top: calc(1088 * var(--case-unit)); width: calc(4 * var(--case-unit))"></div>
+          <div data-node-id="157:3112" class="case-cue case-routes-detail" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: 0; left: calc(1580 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: #fff; top: calc(1096 * var(--case-unit)); white-space: nowrap">
             <p style="line-height: normal; margin-bottom: 0">线路概览、预计时间</p>
             <p style="line-height: normal">耗时、乘坐站数</p>
           </div>
-          <div data-node-id="157:3126" data-name="image 17" style="position: absolute; height: calc(806 * var(--case-unit)); left: calc(747 * var(--case-unit)); top: calc(765 * var(--case-unit)); width: calc(375 * var(--case-unit))">
+          <div data-node-id="157:3126" class="case-cue case-routes-images" data-name="image 17" style="position: absolute; height: calc(806 * var(--case-unit)); left: calc(747 * var(--case-unit)); top: calc(765 * var(--case-unit)); width: calc(375 * var(--case-unit))">
             <div class="case-art-hit" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
               <button type="button" class="case-art-trigger" data-figure="src/projects/brazil-metro/41a01c759141d2f6.png" data-caption="购票成功 · 持票状态" aria-label="放大查看：购票成功 · 持票状态">
                 <img alt="购票成功 · 持票状态" src="src/projects/brazil-metro/41a01c759141d2f6.png" style="position: absolute; height: 103%; left: -7.11%; max-width: none; top: 0; width: 114.62%" decoding="async" loading="lazy">
               </button>
             </div>
           </div>
-          <div data-node-id="157:3123" data-name="image 16" style="position: absolute; height: calc(812 * var(--case-unit)); left: calc(1180 * var(--case-unit)); top: calc(765 * var(--case-unit)); width: calc(375 * var(--case-unit))">
+          <div data-node-id="157:3123" class="case-cue case-routes-images" data-name="image 16" style="position: absolute; height: calc(812 * var(--case-unit)); left: calc(1180 * var(--case-unit)); top: calc(765 * var(--case-unit)); width: calc(375 * var(--case-unit))">
             <button type="button" class="case-art-trigger" data-figure="src/projects/brazil-metro/50031282215a72e8.png" data-caption="路线列表 · 预计到达时间、耗时与站数" aria-label="放大查看：路线列表 · 预计到达时间、耗时与站数">
               <img alt="路线列表 · 预计到达时间、耗时与站数" src="src/projects/brazil-metro/50031282215a72e8.png" style="position: absolute; inset: 0; max-width: none; object-fit: cover; pointer-events: none; width: 100%; height: 100%" decoding="async" loading="lazy">
             </button>
           </div>
-          <div data-node-id="169:416" data-name="Union" style="position: absolute; height: calc(424.426 * var(--case-unit)); left: calc(-4 * var(--case-unit)); top: calc(1655 * var(--case-unit)); width: calc(1924 * var(--case-unit))">
-            <img alt="" src="src/projects/brazil-metro/5278e0d8aa17f3fa.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
-          </div>
-          <div data-node-id="169:442" style="display: contents">
-            <div data-node-id="169:439" data-name="Rectangle" style="position: absolute; inset: 83.98% 59.84% 8.92% 32.81%">
-              <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
-                <img alt="" src="src/projects/brazil-metro/d9f7ae9155834557.png" style="position: absolute; left: 0; max-width: none; width: 100%; height: 100%; top: 0" decoding="async" loading="lazy">
-              </div>
-            </div>
-            <p data-node-id="169:441" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(822 * var(--case-unit)); font-style: normal; font-size: calc(64 * var(--case-unit)); color: #000; top: calc(1775 * var(--case-unit)); white-space: nowrap">那么，如何购票呢？</p>
+          <div class="case-route-bubble" data-scroll-cue>
+            <img class="case-route-bubble-shape" src="src/projects/brazil-metro/5278e0d8aa17f3fa.svg" alt="" decoding="async" loading="lazy">
+            <img class="case-route-bubble-avatar" src="src/projects/brazil-metro/d9f7ae9155834557.png" alt="" decoding="async" loading="lazy">
+            <p class="case-route-bubble-text">那么，如何购票呢？</p>
           </div>
         </div>
       </div>
       <div class="case-reading">
         <h2>路线选择页｜ 轻量决策</h2>
-        <p>通过默认推荐最优出行路线，结合地图可视化呈现地铁线路，并清晰展示预计到达时间、出行耗时、乘坐站数等核心信息， 帮助用户快速完成路线决策。</p><p>同时，弱化复杂的路线选择操作，根据用户持票状态动态展示购票与用票入口， 降低出行决策成本， 缩短购票链路，促进业务转化 。</p><div class="case-gallery">
-        <button class="case-thumb" type="button" data-figure="src/projects/brazil-metro/d8d5a75794fe62f3.png" data-caption="路线选择页 · 购票入口">
-          <img src="src/projects/brazil-metro/d8d5a75794fe62f3.png" loading="lazy" decoding="async" alt="">
-          <span>路线选择页 · 购票入口</span>
-        </button>
-        <button class="case-thumb" type="button" data-figure="src/projects/brazil-metro/41a01c759141d2f6.png" data-caption="购票成功 · 持票状态">
-          <img src="src/projects/brazil-metro/41a01c759141d2f6.png" loading="lazy" decoding="async" alt="">
-          <span>购票成功 · 持票状态</span>
-        </button>
-        <button class="case-thumb" type="button" data-figure="src/projects/brazil-metro/50031282215a72e8.png" data-caption="路线列表 · 预计到达时间、耗时与站数">
-          <img src="src/projects/brazil-metro/50031282215a72e8.png" loading="lazy" decoding="async" alt="">
-          <span>路线列表 · 预计到达时间、耗时与站数</span>
-        </button>
-      </div><h3>那么，如何购票呢？</h3>
+        <p class="case-cue case-routes-intro">通过默认推荐最优出行路线，结合地图可视化呈现地铁线路，并清晰展示预计到达时间、出行耗时、乘坐站数等核心信息，帮助用户快速完成路线决策。</p>
+        <div class="case-gallery">
+          <button class="case-thumb case-cue case-routes-intro" type="button" data-figure="src/projects/brazil-metro/d8d5a75794fe62f3.png" data-caption="路线选择页 · 购票入口">
+            <img src="src/projects/brazil-metro/d8d5a75794fe62f3.png" loading="lazy" decoding="async" alt="">
+            <span>路线选择页 · 购票入口</span>
+          </button>
+          <button class="case-thumb case-cue case-routes-images" type="button" data-figure="src/projects/brazil-metro/41a01c759141d2f6.png" data-caption="购票成功 · 持票状态">
+            <img src="src/projects/brazil-metro/41a01c759141d2f6.png" loading="lazy" decoding="async" alt="">
+            <span>购票成功 · 持票状态</span>
+          </button>
+          <button class="case-thumb case-cue case-routes-images" type="button" data-figure="src/projects/brazil-metro/50031282215a72e8.png" data-caption="路线列表 · 预计到达时间、耗时与站数">
+            <img src="src/projects/brazil-metro/50031282215a72e8.png" loading="lazy" decoding="async" alt="">
+            <span>路线列表 · 预计到达时间、耗时与站数</span>
+          </button>
+        </div>
+        <div class="case-cue case-routes-detail">
+          <p>同时，弱化复杂的路线选择操作，根据用户持票状态动态展示购票与用票入口，降低出行决策成本，缩短购票链路，促进业务转化。</p>
+          <p>线路概览、预计时间、耗时、乘坐站数</p>
+        </div>
+        <div class="case-route-bubble" data-scroll-cue>
+          <img class="case-route-bubble-avatar" src="src/projects/brazil-metro/d9f7ae9155834557.png" alt="" width="55" height="58" decoding="async" loading="lazy">
+          <h3 class="case-route-bubble-text">那么，如何购票呢？</h3>
+        </div>
       </div>
     </section>
 
@@ -971,7 +974,6 @@
           </div>
           <p data-node-id="170:476" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 400; line-height: normal; left: calc(292 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: #fff; top: calc(1904 * var(--case-unit)); width: calc(357 * var(--case-unit))">出票成功：动画由 loading 转购票成功，之后跳转首页</p>
           <p data-node-id="170:478" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 400; line-height: normal; left: calc(292 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: #fff; top: calc(3331 * var(--case-unit)); width: calc(357 * var(--case-unit))">出票失败；直接跳转出票失败结果页</p>
-          <p data-node-id="158:3161" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 400; line-height: normal; left: calc(1459 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(30 * var(--case-unit)); width: calc(184 * var(--case-unit))">99余额支付</p>
           <div data-node-id="158:3179" data-name="image 26" style="position: absolute; height: calc(812 * var(--case-unit)); left: calc(681 * var(--case-unit)); top: calc(1846 * var(--case-unit)); width: calc(375 * var(--case-unit))">
             <div class="case-art-hit" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
               <button type="button" class="case-art-trigger" data-figure="src/projects/brazil-metro/ad1bf6bc50b4310e.png" data-caption="出票成功 · 持票首页" aria-label="放大查看：出票成功 · 持票首页">

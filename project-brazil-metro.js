@@ -183,10 +183,13 @@ if (motionPreference.matches && "IntersectionObserver" in window) {
     painSequence.observe(folder);
   }
   for (const highlight of painHighlights) painSequence.observe(highlight);
+  for (const arrow of painSection.querySelectorAll('a[href="#strategy"]')) {
+    arrow.addEventListener("click", () => painSection.classList.add("case-pain-question-in"), { once: true });
+  }
 }
 
 if (motionPreference.matches && "IntersectionObserver" in window) {
-  // On the reflowed mobile layout, each group animates when the reader reaches it.
+  // Reflowed groups and the route bubble animate when the reader reaches them.
   const cueObserver = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -195,7 +198,7 @@ if (motionPreference.matches && "IntersectionObserver" in window) {
     }
   }, { rootMargin: "0px 0px -12% 0px" });
 
-  for (const cue of caseMain.querySelectorAll(".case-reading .case-cue")) {
+  for (const cue of caseMain.querySelectorAll(".case-reading .case-cue, [data-scroll-cue]")) {
     cueObserver.observe(cue);
   }
 }
