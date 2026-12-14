@@ -17,9 +17,7 @@
   <!-- aos cdn -->
   <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
   <!-- stylesheet -->
-  <link rel="stylesheet" href="style.css?v=68" />
-  <link rel="prefetch" href="src/projects/driveletics/pages/01.jpg?v=4" as="image" />
-  <link rel="prefetch" href="src/projects/tongcheng/01.jpg?v=1" as="image" />
+  <link rel="stylesheet" href="style.css?v=69" />
   <link rel="prefetch" href="src/projects/nio/01.jpg?v=2" as="image" />
   <link rel="prefetch" href="src/projects/muse/01.jpg?v=3" as="image" />
   <script>
@@ -241,6 +239,7 @@
             </div>
           </div>
         </li>
+        <!-- Bodycode App: hidden for now (page project-bodycode.html kept)
         <li class="project-card" data-aos="fade-up" data-aos-delay="0">
           <div class="project-card-media">
             <img src="src/jpg/bodycode-cover.jpg?v=8" alt="Bodycode App 封面" loading="lazy" style="view-transition-name: bodycode-cover" />
@@ -255,6 +254,7 @@
             </div>
           </div>
         </li>
+        -->
         <li class="project-card" data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-media">
             <img src="src/jpg/procuresmart-cover.jpg?v=1" alt="ProcureSmart 封面" loading="lazy" style="view-transition-name: procuresmart-cover" />
@@ -269,6 +269,7 @@
             </div>
           </div>
         </li>
+        <!-- 同程旅行: hidden for now (page project-tongcheng.html kept)
         <li class="project-card" data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-media">
             <img src="src/jpg/tongcheng-cover.jpg?v=3" alt="同程旅行 机票预订流程体验优化 封面" loading="lazy" style="view-transition-name: tongcheng-cover" />
@@ -283,6 +284,8 @@
             </div>
           </div>
         </li>
+        -->
+        <!-- Driveletics 疲劳驾驶干预系统: hidden for now (page project-driveletics.html kept)
         <li class="project-card" id="driveletics-card" data-aos="fade-up" data-aos-delay="0">
           <div class="project-card-media">
             <img src="src/jpg/driveletics-cover.jpg?v=3" alt="Driveletics 封面" loading="lazy" style="view-transition-name: driveletics-cover" />
@@ -297,6 +300,7 @@
             </div>
           </div>
         </li>
+        -->
         <li class="project-card" data-aos="fade-up" data-aos-delay="100">
           <div class="project-card-media">
             <img src="src/jpg/nio-cover.jpg?v=3" alt="NIO x Spotify 车机 HMI 设计 封面" loading="lazy" style="view-transition-name: nio-cover" />
@@ -327,6 +331,7 @@
           </div>
         </li>
         -->
+        <!-- 车载 HMI 场景视觉设计: hidden for now (page project-hmiscene.html kept)
         <li class="project-card" data-aos="fade-up" data-aos-delay="200">
           <div class="project-card-media">
             <img src="src/jpg/hmiscene-cover.jpg?v=3" alt="车载 HMI 场景视觉设计 封面" loading="lazy" style="view-transition-name: hmiscene-cover" />
@@ -341,6 +346,7 @@
             </div>
           </div>
         </li>
+        -->
         <!-- 复星禅城: hidden for now (page project-fosun.html kept)
         <li class="project-card" data-aos="fade-up" data-aos-delay="200">
           <div class="project-card-media">
@@ -374,21 +380,6 @@
         </li>
         -->
       </ul>
-
-      <!-- Driveletics card is shown by default. The link without the car project adds ?k=<key>: then the card is removed,
-           and it stays hidden in that browser tab when coming back from a project page (sessionStorage). -->
-      <script>
-        (function () {
-          var KEY = "xvs2uz3wx6";
-          var fromLink = new URLSearchParams(location.search).get("k") === KEY;
-          var hidden = fromLink;
-          try {
-            if (fromLink) sessionStorage.setItem("ry-portfolio-no-car", "1");
-            hidden = hidden || sessionStorage.getItem("ry-portfolio-no-car") === "1";
-          } catch (e) {}
-          if (hidden) document.getElementById("driveletics-card").remove();
-        })();
-      </script>
     </section>
     <section class="tools-section" id="skills">
       <div class="tools-inner">

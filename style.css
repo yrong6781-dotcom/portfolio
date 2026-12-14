@@ -2354,14 +2354,9 @@ body.has-announcement {
     list-style: none
 }
 
-/* six projects: equal cards, three per row */
+/* equal project cards, three per row */
 .projects-grid > .project-card {
     grid-column: span 2
-}
-
-/* the link without the car project leaves five: two large cards on top, three below */
-.projects-grid:not(:has(#driveletics-card)) > .project-card:nth-child(-n+2) {
-    grid-column: span 3
 }
 
 /* tablets / small laptops: two per row */
