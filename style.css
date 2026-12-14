@@ -4023,3 +4023,14 @@ html:not(.no-js) .about-v2-deco[data-aos].aos-animate { transform: translate3d(0
         display: none
     }
 }
+
+/* Brazil metro case cover */
+#brazil-metro-card .project-card-media {
+    background: radial-gradient(ellipse at 24% 30%, #ffe87b, #fffdf0 74%);
+}
+
+#brazil-metro-card .project-card-media img {
+    object-fit: contain;
+    object-position: center;
+    padding: 6% 12%;
+}

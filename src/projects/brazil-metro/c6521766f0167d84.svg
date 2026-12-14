@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="59" height="59" viewBox="0 0 59 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 61">
+<circle id="Ellipse 40" cx="29.5" cy="29.5" r="29.5" fill="#FFDD00"/>
+<g id="NAV / Current Direction Arrow" clip-path="url(#clip0_0_7)">
+<path id="Vector" d="M41.0245 28.7357C42.2678 29.5473 42.2245 31.3829 40.9444 32.1349L25.9792 40.9267C24.3162 41.9036 22.3702 40.1927 23.1262 38.4183L26.1828 31.2445C26.3863 30.767 26.3961 30.2291 26.2103 29.7444L22.9595 21.2669C22.265 19.456 24.296 17.8159 25.9201 18.8761L41.0245 28.7357Z" fill="black"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_7">
+<rect width="24" height="29.4545" fill="white" transform="matrix(0 1 -1 0 45 18)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,148 @@
+"use strict";
+
+const casePage = document.body;
+const caseHeader = document.querySelector(".case-header");
+const caseMain = document.querySelector(".case-main");
+const menu = document.querySelector(".case-menu");
+const chapters = document.querySelector(".case-chapters");
+const layoutSwitch = document.querySelector(".case-layout");
+const chapterLinks = Array.from(chapters.querySelectorAll("[data-chapter]"));
+const sections = chapterLinks.map((link) => document.getElementById(link.hash.slice(1)));
+const lightbox = document.querySelector(".case-lightbox");
+const lightboxImage = lightbox.querySelector("img");
+const lightboxCaption = lightbox.querySelector("figcaption");
+const closeLightbox = lightbox.querySelector("[data-close]");
+const previousFigure = lightbox.querySelector("[data-previous]");
+const nextFigure = lightbox.querySelector("[data-next]");
+
+casePage.classList.add("case-ready");
+layoutSwitch.hidden = false;
+menu.hidden = false;
+
+function setMenuOpen(open) {
+  menu.setAttribute("aria-expanded", String(open));
+}
+
+menu.addEventListener("click", () => setMenuOpen(menu.getAttribute("aria-expanded") === "false"));
+
+chapters.addEventListener("click", (event) => {
+  const link = event.target.closest("[data-chapter]");
+  if (!link) return;
+  setMenuOpen(false);
+  menu.focus({ preventScroll: true });
+});
+
+document.addEventListener("click", (event) => {
+  if (!caseHeader.contains(event.target)) setMenuOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menu.focus();
+  }
+});
+
+let scrollFrame = 0;
+let activeChapter = -1;
+
+function updateReadingPosition() {
+  scrollFrame = 0;
+  const headerHeight = caseHeader.offsetHeight;
+  const marker = Math.max(headerHeight + 36, window.innerHeight * 0.24);
+  let nextChapter = 0;
+  for (const [index, section] of sections.entries()) {
+    if (section.getBoundingClientRect().top > marker) break;
+    nextChapter = index;
+  }
+  if (activeChapter !== nextChapter) {
+    if (activeChapter >= 0) chapterLinks[activeChapter].removeAttribute("aria-current");
+    chapterLinks[nextChapter].setAttribute("aria-current", "location");
+    activeChapter = nextChapter;
+  }
+  const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  caseHeader.style.setProperty("--case-progress", Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+}
+
+function queueReadingPosition() {
+  if (!scrollFrame) scrollFrame = requestAnimationFrame(updateReadingPosition);
+}
+
+window.addEventListener("scroll", queueReadingPosition, { passive: true });
+window.addEventListener("resize", queueReadingPosition);
+if ("ResizeObserver" in window) new ResizeObserver(queueReadingPosition).observe(caseMain);
+updateReadingPosition();
+
+layoutSwitch.addEventListener("click", () => {
+  const currentSection = sections[activeChapter];
+  const artMode = casePage.classList.toggle("case-show-art");
+  layoutSwitch.setAttribute("aria-pressed", String(artMode));
+  layoutSwitch.textContent = artMode ? "切换易读版" : "查看原版排版";
+  currentSection.scrollIntoView({ behavior: "instant", block: "start" });
+  queueReadingPosition();
+});
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("case-in-view");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -10% 0px" });
+
+  for (const section of sections.slice(1)) {
+    section.classList.add("case-animate");
+    observer.observe(section);
+  }
+}
+
+let gallery = [];
+let figureIndex = 0;
+let opener = null;
+
+function showFigure(index) {
+  figureIndex = (index + gallery.length) % gallery.length;
+  const { figure, caption } = gallery[figureIndex].dataset;
+  lightboxImage.src = figure;
+  lightboxImage.alt = caption;
+  lightboxCaption.textContent = caption + " · " + (figureIndex + 1) + " / " + gallery.length;
+  previousFigure.hidden = nextFigure.hidden = gallery.length < 2;
+}
+
+caseMain.addEventListener("click", (event) => {
+  const figure = event.target.closest("[data-figure]");
+  if (!figure) return;
+  const layout = figure.closest(".case-stage, .case-reading");
+  gallery = Array.from(layout.querySelectorAll("[data-figure]"));
+  opener = figure;
+  showFigure(gallery.indexOf(figure));
+  lightbox.showModal();
+  closeLightbox.focus();
+});
+
+previousFigure.addEventListener("click", () => showFigure(figureIndex - 1));
+nextFigure.addEventListener("click", () => showFigure(figureIndex + 1));
+closeLightbox.addEventListener("click", () => lightbox.close());
+
+lightbox.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    showFigure(figureIndex - 1);
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    showFigure(figureIndex + 1);
+  }
+});
+
+lightbox.addEventListener("click", (event) => {
+  if (event.target !== lightbox) return;
+  const bounds = lightbox.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) lightbox.close();
+});
+
+lightbox.addEventListener("close", () => {
+  lightboxImage.removeAttribute("src");
+  opener?.focus({ preventScroll: true });
+});
