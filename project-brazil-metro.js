@@ -184,3 +184,18 @@ if (motionPreference.matches && "IntersectionObserver" in window) {
   }
   for (const highlight of painHighlights) painSequence.observe(highlight);
 }
+
+if (motionPreference.matches && "IntersectionObserver" in window) {
+  // On the reflowed mobile layout, each group animates when the reader reaches it.
+  const cueObserver = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-cue-visible");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -12% 0px" });
+
+  for (const cue of caseMain.querySelectorAll(".case-reading .case-cue")) {
+    cueObserver.observe(cue);
+  }
+}
