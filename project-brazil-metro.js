@@ -8,13 +8,6 @@ const chapters = document.querySelector(".case-chapters");
 const layoutSwitch = document.querySelector(".case-layout");
 const chapterLinks = Array.from(chapters.querySelectorAll("[data-chapter]"));
 const sections = chapterLinks.map((link) => document.getElementById(link.hash.slice(1)));
-const lightbox = document.querySelector(".case-lightbox");
-const lightboxImage = lightbox.querySelector("img");
-const lightboxCaption = lightbox.querySelector("figcaption");
-const closeLightbox = lightbox.querySelector("[data-close]");
-const previousFigure = lightbox.querySelector("[data-previous]");
-const nextFigure = lightbox.querySelector("[data-next]");
-
 casePage.classList.add("case-ready");
 layoutSwitch.hidden = false;
 menu.hidden = false;
@@ -96,56 +89,6 @@ if ("onpagereveal" in window) {
   document.documentElement.classList.add("enter-zoom");
 }
 
-let gallery = [];
-let figureIndex = 0;
-let opener = null;
-
-function showFigure(index) {
-  figureIndex = (index + gallery.length) % gallery.length;
-  const { figure, caption } = gallery[figureIndex].dataset;
-  lightboxImage.src = figure;
-  lightboxImage.alt = caption;
-  lightboxCaption.textContent = caption + " · " + (figureIndex + 1) + " / " + gallery.length;
-  previousFigure.hidden = nextFigure.hidden = gallery.length < 2;
-}
-
-caseMain.addEventListener("click", (event) => {
-  const figure = event.target.closest("[data-figure]");
-  if (!figure) return;
-  const layout = figure.closest(".case-stage, .case-reading");
-  gallery = Array.from(layout.querySelectorAll("[data-figure]"));
-  opener = figure;
-  showFigure(gallery.indexOf(figure));
-  lightbox.showModal();
-  closeLightbox.focus();
-});
-
-previousFigure.addEventListener("click", () => showFigure(figureIndex - 1));
-nextFigure.addEventListener("click", () => showFigure(figureIndex + 1));
-closeLightbox.addEventListener("click", () => lightbox.close());
-
-lightbox.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowLeft") {
-    event.preventDefault();
-    showFigure(figureIndex - 1);
-  } else if (event.key === "ArrowRight") {
-    event.preventDefault();
-    showFigure(figureIndex + 1);
-  }
-});
-
-lightbox.addEventListener("click", (event) => {
-  if (event.target !== lightbox) return;
-  const bounds = lightbox.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right ||
-      event.clientY < bounds.top || event.clientY > bounds.bottom) lightbox.close();
-});
-
-lightbox.addEventListener("close", () => {
-  lightboxImage.removeAttribute("src");
-  opener?.focus({ preventScroll: true });
-});
-
 const painSection = document.querySelector(".case-section--pain-points");
 const folders = Array.from(painSection.querySelectorAll(".case-folder"));
 const painHighlights = painSection.querySelectorAll("[data-pain-drop], [data-pain-question]");
@@ -189,16 +132,47 @@ if (motionPreference.matches && "IntersectionObserver" in window) {
 }
 
 if (motionPreference.matches && "IntersectionObserver" in window) {
-  // Reflowed groups and the route bubble animate when the reader reaches them.
+  // Tall phases start when visible, with a minimum gap if several fit in the viewport.
+  const tickets = document.querySelector("#tickets");
+  const ticketSequence = [
+    { name: "ticket-comment" },
+    { name: "ticket-success", after: "ticket-comment", gap: 1300 },
+    { name: "ticket-failure", after: "ticket-success", gap: 1870 },
+  ];
+  const ticketStartTimes = new Map();
+
   const cueObserver = new IntersectionObserver((entries, observer) => {
+    const visibleTicketPhases = new Set();
+
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add("is-cue-visible");
-      observer.unobserve(entry.target);
+
+      const target = entry.target;
+      const flow = target.dataset.flowTrigger;
+      if (flow && tickets.contains(target)) {
+        visibleTicketPhases.add(flow);
+      } else if (flow) {
+        target.closest(".case-section").classList.add("case-flow-" + flow + "-in");
+      } else {
+        target.classList.add("is-cue-visible");
+      }
+      observer.unobserve(target);
+    }
+
+    const now = performance.now();
+    for (const phase of ticketSequence) {
+      if (!visibleTicketPhases.has(phase.name)) continue;
+
+      const previousStart = ticketStartTimes.get(phase.after);
+      const delay = previousStart === undefined ? 0 : Math.max(0, previousStart + phase.gap - now);
+      ticketStartTimes.set(phase.name, now + delay);
+      const reveal = () => tickets.classList.add("case-flow-" + phase.name + "-in");
+      if (delay) setTimeout(reveal, delay);
+      else reveal();
     }
   }, { rootMargin: "0px 0px -12% 0px" });
 
-  for (const cue of caseMain.querySelectorAll(".case-reading .case-cue, [data-scroll-cue]")) {
+  for (const cue of caseMain.querySelectorAll(".case-reading .case-cue, [data-scroll-cue], [data-flow-trigger]")) {
     cueObserver.observe(cue);
   }
 }
