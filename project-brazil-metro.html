@@ -8,8 +8,9 @@
   <meta name="description" content="围绕巴西 Salvador 的公共交通场景，优化 99 App 的路线选择、地铁购票和扫码乘车体验。">
   <title>滴滴巴西地铁购票体验设计 | Rong Yan</title>
   <link rel="icon" href="src/png/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="stylesheet" href="project-brazil-metro.css">
-  <script src="project-brazil-metro.js" defer></script>
+  <link rel="stylesheet" href="project-brazil-metro.css?v=2">
+  <script src="project-detail.js?v=6" defer></script>
+  <script src="project-brazil-metro.js?v=2" defer></script>
 </head>
 <body class="brazil-case">
   <a class="case-skip" href="#case-main">跳到项目正文</a>
@@ -34,8 +35,8 @@
     <div class="case-progress" aria-hidden="true"></div>
   </header>
 
-  <main class="case-main" id="case-main">
-    <section class="case-section case-section--overview" id="overview" aria-label="项目封面">
+  <main class="case-main detail-pages" id="case-main">
+    <section class="case-section case-section--overview" id="overview" aria-label="项目封面" style="view-transition-name: brazil-metro-cover">
       <div class="case-stage">
         <div data-node-id="141:146" data-name="Frame 1 / Orange Background" class="case-art" style="background-color: #fffef4; position: relative; width: 100%; height: 100%; --art-height: 1080">
           <div data-node-id="141:148" data-name="BG / Top Right Golden Bloom" style="position: absolute; height: calc(1088 * var(--case-unit)); left: calc(-417 * var(--case-unit)); top: calc(-131 * var(--case-unit)); width: calc(1450 * var(--case-unit))">
@@ -71,9 +72,9 @@
           <p data-node-id="141:157" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 300; line-height: normal; left: calc(1384 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: var(--灰色字体,#6e7072); top: calc(903 * var(--case-unit)); width: calc(490 * var(--case-unit))">拓展出行服务品类，优化路线决策与购票链路</p>
           <p data-node-id="141:158" style="--tx: -100%; word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 300; line-height: normal; left: calc(1874 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: var(--灰色字体,#6e7072); text-align: right; top: calc(941 * var(--case-unit)); width: calc(532 * var(--case-unit)); transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --ty: 0; --angle: 0deg; --skew: 0deg; --sx: 1; --sy: 1">打通从路线规划、在线购票到扫码乘车的服务闭环</p>
           <p data-node-id="142:167" style="--tx: -100%; word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 300; line-height: normal; left: calc(1874 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: var(--灰色字体,#6e7072); text-align: right; top: calc(979 * var(--case-unit)); width: calc(532 * var(--case-unit)); transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --ty: 0; --angle: 0deg; --skew: 0deg; --sx: 1; --sy: 1">提升新业务曝光、用户转化与出行效率</p>
-          <h1 data-node-id="141:159" id="overview-title" aria-label="从单一出行到多元交通融合，让每一次出行便捷直达" class="case-cover-title" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1198 * var(--case-unit)); font-style: normal; font-size: calc(96 * var(--case-unit)); color: #000; top: calc(295 * var(--case-unit)); width: calc(488 * var(--case-unit))">从单一出行</h1>
-          <p data-node-id="141:160" class="case-cover-title" aria-hidden="true" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: 0; left: calc(1068 * var(--case-unit)); font-style: normal; font-size: calc(0 * var(--case-unit)); color: #000; top: calc(431 * var(--case-unit)); width: calc(806 * var(--case-unit))"><span style="line-height: normal; font-size: calc(88 * var(--case-unit))">到</span><span style="line-height: normal; color: #fd0; font-size: calc(88 * var(--case-unit))">「多元交通融合」</span></p>
-          <p data-node-id="141:161" class="case-cover-title" aria-hidden="true" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(940 * var(--case-unit)); font-style: normal; font-size: calc(88 * var(--case-unit)); color: #000; top: calc(581 * var(--case-unit)); width: calc(895 * var(--case-unit))">让每一次出行便捷直达</p>
+          <h1 data-node-id="141:159" id="overview-title" aria-label="从单一出行到多元交通融合，让每一次出行便捷直达" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1198 * var(--case-unit)); font-style: normal; font-size: calc(96 * var(--case-unit)); color: #000; top: calc(295 * var(--case-unit)); width: calc(488 * var(--case-unit))">从单一出行</h1>
+          <p data-node-id="141:160" aria-hidden="true" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: 0; left: calc(1068 * var(--case-unit)); font-style: normal; font-size: calc(0 * var(--case-unit)); color: #000; top: calc(431 * var(--case-unit)); width: calc(806 * var(--case-unit))"><span style="line-height: normal; font-size: calc(88 * var(--case-unit))">到</span><span style="line-height: normal; color: #fd0; font-size: calc(88 * var(--case-unit))">「多元交通融合」</span></p>
+          <p data-node-id="141:161" aria-hidden="true" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(940 * var(--case-unit)); font-style: normal; font-size: calc(88 * var(--case-unit)); color: #000; top: calc(581 * var(--case-unit)); width: calc(895 * var(--case-unit))">让每一次出行便捷直达</p>
           <div data-node-id="141:162" style="word-break: break-word; display: contents; font-family: var(--case-display); font-weight: 750; line-height: 0; font-style: normal; color: #c8c5af; font-size: calc(24 * var(--case-unit))">
             <div data-node-id="141:163" style="--ty: -50%; position: absolute; display: flex; flex-direction: column; justify-content: center; left: calc(61 * var(--case-unit)); top: calc(44 * var(--case-unit)); width: calc(178.821 * var(--case-unit)); transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --angle: 0deg; --skew: 0deg; --sx: 1; --sy: 1">
               <p style="line-height: normal">yanrong design</p>
@@ -89,7 +90,7 @@
               </div>
             </div>
           </div>
-          <div data-node-id="172:483" class="case-cover-device" style="position: absolute; display: flex; inset: 3.33% 55.73% 9.71% 6.15%; align-items: center; justify-content: center; container-type: size">
+          <div data-node-id="172:483" style="position: absolute; display: flex; inset: 3.33% 55.73% 9.71% 6.15%; align-items: center; justify-content: center; container-type: size">
             <div style="flex: none; height: hypot(-9.75481cqw,94.3314cqh); --angle: 4.61deg; width: hypot(90.2452cqw,5.66859cqh); transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --skew: 0deg; --sx: 1; --sy: 1">
               <div data-name="Rectangle" style="position: relative; width: 100%; height: 100%">
                 <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
@@ -127,7 +128,7 @@
               <p style="line-height: normal">2026</p>
             </div>
           </div>
-          <p data-node-id="142:181" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: 0; left: calc(61 * var(--case-unit)); font-style: normal; color: #bababa; font-size: calc(32 * var(--case-unit)); top: calc(277 * var(--case-unit)); width: calc(1785 * var(--case-unit))"><span style="font-family: var(--case-body); font-weight: 600; line-height: normal; color: #fd0">99 App</span><span style="font-family: var(--case-body); font-weight: 400; line-height: normal">是滴滴出行面向巴西市场的综合出行服务平台。随着平台业务持续拓展，原有地铁购票入口较为隐蔽，新业务曝光与用户转化受限。本项目围绕 Salvador 用户的日常公共交通出行场景，新增公交出行品类入口，优化路线推荐、出行决策及购票流程，构建从路线规划到扫码乘车的完整服务闭环，提升用户出行效率与平台业务转化。</span></p>
+          <p data-node-id="142:181" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: 0; left: calc(61 * var(--case-unit)); font-style: normal; color: #bababa; font-size: calc(32 * var(--case-unit)); top: calc(277 * var(--case-unit)); width: calc(1785 * var(--case-unit))"><span class="case-app-name" style="font-family: var(--case-body); font-weight: 600; line-height: normal; color: #fd0">99 App</span><span style="font-family: var(--case-body); font-weight: 400; line-height: normal">是滴滴出行面向巴西市场的综合出行服务平台。随着平台业务持续拓展，原有地铁购票入口较为隐蔽，新业务曝光与用户转化受限。本项目围绕 Salvador 用户的日常公共交通出行场景，新增公交出行品类入口，优化路线推荐、出行决策及购票流程，构建从路线规划到扫码乘车的完整服务闭环，提升用户出行效率与平台业务转化。</span></p>
           <div data-node-id="142:182" style="display: contents">
             <h2 data-node-id="142:183" id="background-title" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(61 * var(--case-unit)); font-style: normal; font-size: calc(56 * var(--case-unit)); color: #fff; top: calc(144 * var(--case-unit)); white-space: nowrap">背景分析</h2>
             <p data-node-id="142:184" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 600; line-height: normal; left: calc(61 * var(--case-unit)); font-style: normal; color: #ffffff66; font-size: calc(15 * var(--case-unit)); top: calc(128 * var(--case-unit)); white-space: nowrap">BACKGROUND ANALYSIS</p>
@@ -155,7 +156,7 @@
       </div>
       <div class="case-reading">
         <h2>背景分析</h2>
-        <p>99 App 是滴滴出行面向巴西市场的综合出行服务平台。随着平台业务持续拓展，原有地铁购票入口较为隐蔽，新业务曝光与用户转化受限。本项目围绕 Salvador 用户的日常公共交通出行场景，新增公交出行品类入口，优化路线推荐、出行决策及购票流程，构建从路线规划到扫码乘车的完整服务闭环，提升用户出行效率与平台业务转化。</p><div class="case-mobile-cards"><article><h3>业务增长</h3><p>地铁作为当地用户日常高频出行方式，具备业务增长潜力。但原有购票入口层级较深，功能感知较弱，需要通过品类融合提升新业务曝光与转化，增强用户活跃度与平台黏性。</p></article><article><h3>出行效率</h3><p>公共交通出行涉及路线选择、时间判断、购票及乘车等多个环节。通过整合出行信息与购票服务，降低用户决策成本，缩短操作路径，实现更加便捷、连贯的出行体验。</p></article></div>
+        <p><span class="case-app-name">99 App</span> 是滴滴出行面向巴西市场的综合出行服务平台。随着平台业务持续拓展，原有地铁购票入口较为隐蔽，新业务曝光与用户转化受限。本项目围绕 Salvador 用户的日常公共交通出行场景，新增公交出行品类入口，优化路线推荐、出行决策及购票流程，构建从路线规划到扫码乘车的完整服务闭环，提升用户出行效率与平台业务转化。</p><div class="case-mobile-cards"><article><h3>业务增长</h3><p>地铁作为当地用户日常高频出行方式，具备业务增长潜力。但原有购票入口层级较深，功能感知较弱，需要通过品类融合提升新业务曝光与转化，增强用户活跃度与平台黏性。</p></article><article><h3>出行效率</h3><p>公共交通出行涉及路线选择、时间判断、购票及乘车等多个环节。通过整合出行信息与购票服务，降低用户决策成本，缩短操作路径，实现更加便捷、连贯的出行体验。</p></article></div>
       </div>
     </section>
 
@@ -179,7 +180,7 @@
               </div>
             </div>
           </div>
-          <div data-node-id="142:237" style="position: absolute; height: calc(681 * var(--case-unit)); left: calc(61 * var(--case-unit)); overflow: clip; border-radius: calc(67 * var(--case-unit)); top: calc(253 * var(--case-unit)); width: calc(1092 * var(--case-unit))">
+          <div data-node-id="142:237" class="case-research-matrix" style="position: absolute; height: calc(681 * var(--case-unit)); left: calc(61 * var(--case-unit)); overflow: clip; border-radius: calc(67 * var(--case-unit)); top: calc(253 * var(--case-unit)); width: calc(1092 * var(--case-unit))">
             <div aria-hidden="None" style="position: absolute; background-color: #fdf6d666; inset: 0; pointer-events: none; border-radius: calc(67 * var(--case-unit))"></div>
             <div data-node-id="142:238" data-name="截屏 2026-11-15 00.46.28 1" style="position: absolute; height: calc(85 * var(--case-unit)); left: calc(312 * var(--case-unit)); border-radius: calc(19 * var(--case-unit)); top: calc(37 * var(--case-unit)); width: calc(88 * var(--case-unit))">
               <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: calc(19 * var(--case-unit))">
@@ -297,19 +298,19 @@
             </div>
             <div style="position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset calc(0 * var(--case-unit)) calc(4 * var(--case-unit)) calc(250 * var(--case-unit)) calc(63 * var(--case-unit)) #00000040"></div>
           </div>
-          <div data-node-id="142:275" style="display: contents">
+          <div data-node-id="142:275" class="case-research-key" style="display: contents">
             <div data-node-id="142:276" style="position: absolute; left: calc(607 * var(--case-unit)); width: calc(35 * var(--case-unit)); height: calc(35 * var(--case-unit)); top: calc(959 * var(--case-unit))">
               <img alt="" src="src/projects/brazil-metro/e6da3cc2c652abc2.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
             </div>
             <p data-node-id="142:277" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 500; line-height: normal; left: calc(658 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: #fff; top: calc(959 * var(--case-unit)); white-space: nowrap">完全支持</p>
           </div>
-          <div data-node-id="142:278" style="display: contents">
+          <div data-node-id="142:278" class="case-research-key" style="display: contents">
             <div data-node-id="142:279" style="position: absolute; left: calc(798 * var(--case-unit)); width: calc(35 * var(--case-unit)); height: calc(35 * var(--case-unit)); top: calc(959 * var(--case-unit))">
               <img alt="" src="src/projects/brazil-metro/31b424bb80193950.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
             </div>
             <p data-node-id="142:280" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 500; line-height: normal; left: calc(849 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: #fff; top: calc(960 * var(--case-unit)); white-space: nowrap">部分支持</p>
           </div>
-          <div data-node-id="142:281" style="display: contents">
+          <div data-node-id="142:281" class="case-research-key" style="display: contents">
             <div data-node-id="142:282" style="position: absolute; height: 0; left: calc(978 * var(--case-unit)); top: calc(977 * var(--case-unit)); width: calc(39 * var(--case-unit))">
               <div style="position: absolute; inset: calc(-3.5 * var(--case-unit)) -8.97%">
                 <img alt="" src="src/projects/brazil-metro/2d837962e2f86926.svg" style="display: block; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
@@ -317,28 +318,28 @@
             </div>
             <p data-node-id="142:283" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 500; line-height: normal; left: calc(1038 * var(--case-unit)); font-style: normal; font-size: calc(24 * var(--case-unit)); color: #fff; top: calc(959 * var(--case-unit)); white-space: nowrap">不支持</p>
           </div>
-          <div data-node-id="142:284" style="position: absolute; height: calc(681 * var(--case-unit)); left: calc(1348 * var(--case-unit)); top: calc(253 * var(--case-unit)); width: calc(501 * var(--case-unit))">
+          <div data-node-id="142:284" class="case-insight" style="position: absolute; height: calc(681 * var(--case-unit)); left: calc(1348 * var(--case-unit)); top: calc(253 * var(--case-unit)); width: calc(501 * var(--case-unit))">
             <img alt="" src="src/projects/brazil-metro/19c824f92c691dbc.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
           </div>
-          <div data-node-id="142:285" style="position: absolute; height: calc(670 * var(--case-unit)); left: calc(1243 * var(--case-unit)); top: calc(264 * var(--case-unit)); width: calc(616 * var(--case-unit))">
+          <div data-node-id="142:285" class="case-insight" style="position: absolute; height: calc(670 * var(--case-unit)); left: calc(1243 * var(--case-unit)); top: calc(264 * var(--case-unit)); width: calc(616 * var(--case-unit))">
             <img alt="" src="src/projects/brazil-metro/bef391793686ea60.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
           </div>
-          <p data-node-id="142:286" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1287 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(330 * var(--case-unit)); white-space: nowrap">01｜强化业务曝光</p>
-          <p data-node-id="142:287" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1282 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(475 * var(--case-unit)); white-space: nowrap">02｜链路聚焦</p>
-          <p data-node-id="142:288" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1279 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(678 * var(--case-unit)); white-space: nowrap">03｜降低决策成本</p>
-          <p data-node-id="142:289" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1279 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(815 * var(--case-unit)); white-space: nowrap">04｜缩短操作路径</p>
-          <div data-node-id="142:290" style="position: absolute; left: calc(1254 * var(--case-unit)); width: calc(59 * var(--case-unit)); height: calc(59 * var(--case-unit)); top: calc(591 * var(--case-unit))">
+          <p data-node-id="142:286" class="case-insight" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1287 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(330 * var(--case-unit)); white-space: nowrap">01｜强化业务曝光</p>
+          <p data-node-id="142:287" class="case-insight" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1282 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(475 * var(--case-unit)); white-space: nowrap">02｜链路聚焦</p>
+          <p data-node-id="142:288" class="case-insight" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1279 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(678 * var(--case-unit)); white-space: nowrap">03｜降低决策成本</p>
+          <p data-node-id="142:289" class="case-insight" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1279 * var(--case-unit)); font-style: normal; font-size: calc(32 * var(--case-unit)); color: #fff; top: calc(815 * var(--case-unit)); white-space: nowrap">04｜缩短操作路径</p>
+          <div data-node-id="142:290" class="case-insight-arrow" style="position: absolute; left: calc(1254 * var(--case-unit)); width: calc(59 * var(--case-unit)); height: calc(59 * var(--case-unit)); top: calc(591 * var(--case-unit))">
             <img alt="" src="src/projects/brazil-metro/c6521766f0167d84.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
           </div>
           <div data-node-id="142:294" style="display: contents">
-            <div data-node-id="142:295" style="position: absolute; background-color: #fd0; height: calc(74 * var(--case-unit)); left: calc(1336 * var(--case-unit)); border-radius: calc(25 * var(--case-unit)); top: calc(236 * var(--case-unit)); width: calc(263 * var(--case-unit))"></div>
-            <p data-node-id="142:296" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1391 * var(--case-unit)); font-style: normal; font-size: calc(36 * var(--case-unit)); color: #000; top: calc(247 * var(--case-unit)); white-space: nowrap">设计启发</p>
+            <div data-node-id="142:295" class="case-insight" style="position: absolute; background-color: #fd0; height: calc(74 * var(--case-unit)); left: calc(1336 * var(--case-unit)); border-radius: calc(25 * var(--case-unit)); top: calc(236 * var(--case-unit)); width: calc(263 * var(--case-unit))"></div>
+            <p data-node-id="142:296" class="case-insight" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: normal; left: calc(1391 * var(--case-unit)); font-style: normal; font-size: calc(36 * var(--case-unit)); color: #000; top: calc(247 * var(--case-unit)); white-space: nowrap">设计启发</p>
           </div>
-          <p data-node-id="142:297" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: normal; left: calc(1284 * var(--case-unit)); font-size: calc(20 * var(--case-unit)); color: #fff; top: calc(386 * var(--case-unit)); width: calc(544 * var(--case-unit))">借鉴 Uber 的多品类承载方式，将公共交通融入现有冒泡页，通过入口前置与优势标签，强化新业务曝光及用户感知。</p>
-          <p data-node-id="142:298" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: normal; left: calc(1279 * var(--case-unit)); font-size: calc(20 * var(--case-unit)); color: #fff; top: calc(531 * var(--case-unit)); width: calc(544 * var(--case-unit))">区别于传统地图产品复杂的路线选择模式，精简决策环节，根据有票、无票状态提供差异化操作引导，促进购票转化。</p>
-          <p data-node-id="142:299" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: normal; left: calc(1276 * var(--case-unit)); font-size: calc(20 * var(--case-unit)); color: #fff; top: calc(734 * var(--case-unit)); width: calc(544 * var(--case-unit))">借鉴地图类产品的线路色彩编码与分层信息表达，结合最优路线推荐及灵活的时间选择机制，降低用户认知与决策成本。</p>
-          <p data-node-id="142:300" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: normal; left: calc(1276 * var(--case-unit)); font-size: calc(20 * var(--case-unit)); color: #fff; top: calc(871 * var(--case-unit)); width: calc(544 * var(--case-unit))">串联路线规划、购票与扫码乘车，减少跨平台操作。</p>
-          <div data-node-id="142:301" style="position: absolute; display: flex; inset: 17.41% 29.62% 72.5% 66.61%; align-items: center; justify-content: center; container-type: size">
+          <p data-node-id="142:297" class="case-insight" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: normal; left: calc(1284 * var(--case-unit)); font-size: calc(20 * var(--case-unit)); color: #fff; top: calc(386 * var(--case-unit)); width: calc(544 * var(--case-unit))">借鉴 Uber 的多品类承载方式，将公共交通融入现有冒泡页，通过入口前置与优势标签，强化新业务曝光及用户感知。</p>
+          <p data-node-id="142:298" class="case-insight" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: normal; left: calc(1279 * var(--case-unit)); font-size: calc(20 * var(--case-unit)); color: #fff; top: calc(531 * var(--case-unit)); width: calc(544 * var(--case-unit))">区别于传统地图产品复杂的路线选择模式，精简决策环节，根据有票、无票状态提供差异化操作引导，促进购票转化。</p>
+          <p data-node-id="142:299" class="case-insight" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: normal; left: calc(1276 * var(--case-unit)); font-size: calc(20 * var(--case-unit)); color: #fff; top: calc(734 * var(--case-unit)); width: calc(544 * var(--case-unit))">借鉴地图类产品的线路色彩编码与分层信息表达，结合最优路线推荐及灵活的时间选择机制，降低用户认知与决策成本。</p>
+          <p data-node-id="142:300" class="case-insight" style="word-break: break-word; position: absolute; font-family: var(--case-latin); font-weight: 400; line-height: normal; left: calc(1276 * var(--case-unit)); font-size: calc(20 * var(--case-unit)); color: #fff; top: calc(871 * var(--case-unit)); width: calc(544 * var(--case-unit))">串联路线规划、购票与扫码乘车，减少跨平台操作。</p>
+          <div data-node-id="142:301" class="case-insight case-bulb" style="position: absolute; display: flex; inset: 17.41% 29.62% 72.5% 66.61%; align-items: center; justify-content: center; container-type: size">
             <div style="--sx: -1; flex: none; height: 100cqh; width: 100cqw; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --angle: 0deg; --skew: 0deg; --sy: 1">
               <div data-name="Rectangle" style="position: relative; width: 100%; height: 100%">
                 <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
@@ -351,7 +352,7 @@
       </div>
       <div class="case-reading">
         <h2>竞品分析</h2>
-        <div class="case-table-wrap" tabindex="0"><table class="case-table">
+        <div class="case-table-wrap case-research-matrix" tabindex="0"><table class="case-table">
           <caption class="case-sr">竞品比较</caption>
           <thead><tr><th scope="col">对比维度</th><th scope="col">Uber</th><th scope="col">Google 地图</th><th scope="col">高德地图</th><th scope="col">百度地图</th></tr></thead>
           <tbody><tr><th scope="row">重点信息突出</th><td class="case-status case-status--yes"><span class="case-sr">完全支持</span></td><td class="case-status case-status--part"><span class="case-sr">部分支持</span></td><td class="case-status case-status--yes"><span class="case-sr">完全支持</span></td><td class="case-status case-status--yes"><span class="case-sr">完全支持</span></td></tr>
@@ -359,11 +360,17 @@
 <tr><th scope="row">路线选择便捷性</th><td class="case-status case-status--yes"><span class="case-sr">完全支持</span></td><td class="case-status case-status--yes"><span class="case-sr">完全支持</span></td><td class="case-status case-status--part"><span class="case-sr">部分支持</span></td><td class="case-status case-status--part"><span class="case-sr">部分支持</span></td></tr>
 <tr><th scope="row">出行成本感知</th><td class="case-status case-status--yes"><span class="case-sr">完全支持</span></td><td class="case-status case-status--part"><span class="case-sr">部分支持</span></td><td class="case-status case-status--yes"><span class="case-sr">完全支持</span></td><td class="case-status case-status--yes"><span class="case-sr">完全支持</span></td></tr>
 <tr><th scope="row">购票便捷性</th><td class="case-status case-status--no"><span class="case-sr">不支持</span></td><td class="case-status case-status--no"><span class="case-sr">不支持</span></td><td class="case-status case-status--no"><span class="case-sr">不支持</span></td><td class="case-status case-status--no"><span class="case-sr">不支持</span></td></tr></tbody></table></div>
-          <p class="case-table-legend">● 完全支持　○ 部分支持　— 不支持</p>
-          <h3>设计启发</h3><h4>01｜强化业务曝光</h4><p>借鉴 Uber 的多品类承载方式，将公共交通融入现有冒泡页，通过入口前置与优势标签，强化新业务曝光及用户感知。</p>
+          <p class="case-table-legend case-research-matrix">● 完全支持　○ 部分支持　— 不支持</p>
+          <div class="case-mobile-insight-bridge" aria-hidden="true">
+            <img class="case-insight-arrow" src="src/projects/brazil-metro/c6521766f0167d84.svg" alt="" width="32" height="32" loading="lazy">
+            <span class="case-insight case-bulb"><img src="src/projects/brazil-metro/6a8ded726783a445.png" alt="" width="46" height="58" loading="lazy"></span>
+          </div>
+          <div class="case-insight">
+            <h3>设计启发</h3><h4>01｜强化业务曝光</h4><p>借鉴 Uber 的多品类承载方式，将公共交通融入现有冒泡页，通过入口前置与优势标签，强化新业务曝光及用户感知。</p>
 <h4>02｜链路聚焦</h4><p>区别于传统地图产品复杂的路线选择模式，精简决策环节，根据有票、无票状态提供差异化操作引导，促进购票转化。</p>
 <h4>03｜降低决策成本</h4><p>借鉴地图类产品的线路色彩编码与分层信息表达，结合最优路线推荐及灵活的时间选择机制，降低用户认知与决策成本。</p>
 <h4>04｜缩短操作路径</h4><p>串联路线规划、购票与扫码乘车，减少跨平台操作。</p>
+          </div>
       </div>
     </section>
 
@@ -373,19 +380,19 @@
           <div data-node-id="165:227" style="position: absolute; height: calc(1949 * var(--case-unit)); left: 0; top: 0; width: calc(1920 * var(--case-unit))">
             <img alt="" src="src/projects/brazil-metro/47a5c89b54d3cd0b.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
           </div>
-          <div data-node-id="165:350" style="position: absolute; border-width: calc(2 * var(--case-unit)); border-color: #f61515; border-style: solid; height: calc(40 * var(--case-unit)); left: calc(401 * var(--case-unit)); top: calc(824 * var(--case-unit)); width: calc(74 * var(--case-unit))"></div>
+          <div data-node-id="165:350" class="case-pain-ui" style="position: absolute; border-width: calc(2 * var(--case-unit)); border-color: #f61515; border-style: solid; height: calc(40 * var(--case-unit)); left: calc(401 * var(--case-unit)); top: calc(824 * var(--case-unit)); width: calc(74 * var(--case-unit))"></div>
           <div data-node-id="165:351" style="display: contents">
-            <div data-node-id="165:352" style="position: absolute; display: flex; height: calc(328.169 * var(--case-unit)); align-items: center; justify-content: center; left: calc(1097.58 * var(--case-unit)); top: calc(1001.75 * var(--case-unit)); width: calc(722.277 * var(--case-unit))">
+            <div data-node-id="165:352" class="case-pain-card case-pain-card--2" data-pain-drop="2" style="position: absolute; display: flex; height: calc(328.169 * var(--case-unit)); align-items: center; justify-content: center; left: calc(1097.58 * var(--case-unit)); top: calc(1001.75 * var(--case-unit)); width: calc(722.277 * var(--case-unit))">
               <div style="flex: none; --angle: 1.88deg; --skew: -0.35deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --sx: 1; --sy: 1">
                 <div style="background-color: #fff9d4; border-width: calc(21 * var(--case-unit)); border-color: #fd0; border-style: solid; height: calc(305.037 * var(--case-unit)); position: relative; border-radius: calc(48 * var(--case-unit)); width: calc(710.746 * var(--case-unit))"></div>
               </div>
             </div>
-            <div data-node-id="165:353" style="position: absolute; display: flex; height: calc(80.989 * var(--case-unit)); align-items: center; justify-content: center; left: calc(1243.91 * var(--case-unit)); top: calc(1096.31 * var(--case-unit)); width: calc(429.219 * var(--case-unit))">
+            <div data-node-id="165:353" class="case-pain-card case-pain-card--2" style="position: absolute; display: flex; height: calc(80.989 * var(--case-unit)); align-items: center; justify-content: center; left: calc(1243.91 * var(--case-unit)); top: calc(1096.31 * var(--case-unit)); width: calc(429.219 * var(--case-unit))">
               <div style="flex: none; --angle: 1.88deg; --skew: -0.35deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --sx: 1; --sy: 1">
                 <p style="word-break: break-word; font-family: var(--case-heading); font-weight: 900; height: calc(67.008 * var(--case-unit)); line-height: normal; font-style: normal; position: relative; font-size: calc(48 * var(--case-unit)); color: #000; width: calc(426.832 * var(--case-unit))">服务链路缺乏协同</p>
               </div>
             </div>
-            <div data-node-id="165:354" style="position: absolute; display: flex; height: calc(61.035 * var(--case-unit)); align-items: center; justify-content: center; left: calc(1241.65 * var(--case-unit)); top: calc(1176.26 * var(--case-unit)); width: calc(490.136 * var(--case-unit))">
+            <div data-node-id="165:354" class="case-pain-card case-pain-card--2" style="position: absolute; display: flex; height: calc(61.035 * var(--case-unit)); align-items: center; justify-content: center; left: calc(1241.65 * var(--case-unit)); top: calc(1176.26 * var(--case-unit)); width: calc(490.136 * var(--case-unit))">
               <div style="flex: none; --angle: 1.88deg; --skew: -0.35deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --sx: 1; --sy: 1">
                 <p style="word-break: break-word; font-family: var(--case-body); font-weight: 400; height: calc(45.005 * var(--case-unit)); line-height: normal; font-style: normal; position: relative; font-size: calc(32 * var(--case-unit)); color: #000; width: calc(488.642 * var(--case-unit))">路线 购票 乘车未形成连贯的服务</p>
               </div>
@@ -409,64 +416,64 @@
             </div>
           </div>
           <p data-node-id="165:362" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 400; line-height: normal; left: calc(68 * var(--case-unit)); font-style: normal; color: #bababa; font-size: calc(32 * var(--case-unit)); top: calc(255 * var(--case-unit)); width: calc(1785 * var(--case-unit))">随着 99 平台向公共交通领域拓展，地铁购票业务虽已上线，但原有功能入口、信息组织及服务链路尚未充分融入用户的日常出行场景，导致新业务曝光不足、用户决策成本较高，限制了业务增长与整体出行体验的提升。</p>
-          <p data-node-id="165:363" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 500; line-height: normal; left: calc(126 * var(--case-unit)); font-style: normal; color: #bababa; font-size: calc(28 * var(--case-unit)); top: calc(650 * var(--case-unit)); width: calc(302 * var(--case-unit))">USER PAIN POINTS</p>
-          <div data-node-id="165:365" data-name="Rectangle" style="position: absolute; inset: 17.26% 78.83% 72.53% 6.35%">
+          <p data-node-id="165:363" class="case-pain-ui" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 500; line-height: normal; left: calc(126 * var(--case-unit)); font-style: normal; color: #bababa; font-size: calc(28 * var(--case-unit)); top: calc(650 * var(--case-unit)); width: calc(302 * var(--case-unit))">USER PAIN POINTS</p>
+          <button data-node-id="165:365" class="case-folder" type="button" aria-label="展开现状痛点" aria-expanded="true" data-name="Rectangle" style="position: absolute; inset: 17.26% 78.83% 72.53% 6.35%">
             <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
               <img alt="" src="src/projects/brazil-metro/a204b35ce60af0a1.png" style="position: absolute; left: 0; max-width: none; width: 100%; height: 100%; top: 0" decoding="async" loading="lazy">
             </div>
-          </div>
-          <div data-node-id="165:366" style="position: absolute; height: calc(46.088 * var(--case-unit)); left: calc(364.26 * var(--case-unit)); top: calc(580.25 * var(--case-unit)); width: calc(46.742 * var(--case-unit))">
+          </button>
+          <div data-node-id="165:366" class="case-folder-cursor" aria-hidden="true" style="position: absolute; height: calc(46.088 * var(--case-unit)); left: calc(364.26 * var(--case-unit)); top: calc(580.25 * var(--case-unit)); width: calc(46.742 * var(--case-unit))">
             <img alt="" src="src/projects/brazil-metro/c91b5f80c4870501.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
           </div>
           <div data-node-id="165:367" style="display: contents">
-            <div data-node-id="165:368" style="position: absolute; display: flex; height: calc(368.496 * var(--case-unit)); align-items: center; justify-content: center; left: calc(729 * var(--case-unit)); top: calc(711 * var(--case-unit)); width: calc(740.433 * var(--case-unit))">
+            <div data-node-id="165:368" class="case-pain-card case-pain-card--1" data-pain-drop="1" style="position: absolute; display: flex; height: calc(368.496 * var(--case-unit)); align-items: center; justify-content: center; left: calc(729 * var(--case-unit)); top: calc(711 * var(--case-unit)); width: calc(740.433 * var(--case-unit))">
               <div style="flex: none; --angle: -5.25deg; --skew: 0.98deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --sx: 1; --sy: 1">
                 <div style="background-color: #fff9d4; border-width: calc(21 * var(--case-unit)); border-color: #fd0; border-style: solid; height: calc(305.286 * var(--case-unit)); position: relative; border-radius: calc(48 * var(--case-unit)); width: calc(710.257 * var(--case-unit))"></div>
               </div>
             </div>
-            <div data-node-id="165:369" style="position: absolute; display: flex; height: calc(99.673 * var(--case-unit)); align-items: center; justify-content: center; left: calc(878.72 * var(--case-unit)); top: calc(819.7 * var(--case-unit)); width: calc(366.345 * var(--case-unit))">
+            <div data-node-id="165:369" class="case-pain-card case-pain-card--1" style="position: absolute; display: flex; height: calc(99.673 * var(--case-unit)); align-items: center; justify-content: center; left: calc(878.72 * var(--case-unit)); top: calc(819.7 * var(--case-unit)); width: calc(366.345 * var(--case-unit))">
               <div style="flex: none; --angle: -5.25deg; --skew: 0.98deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --sx: 1; --sy: 1">
                 <p style="word-break: break-word; font-family: var(--case-heading); font-weight: 900; height: calc(67.063 * var(--case-unit)); line-height: normal; font-style: normal; position: relative; font-size: calc(48 * var(--case-unit)); color: #000; width: calc(360.575 * var(--case-unit))">新业务曝光不足</p>
               </div>
             </div>
-            <div data-node-id="165:370" style="position: absolute; display: flex; height: calc(86.258 * var(--case-unit)); align-items: center; justify-content: center; left: calc(887.42 * var(--case-unit)); top: calc(890.82 * var(--case-unit)); width: calc(456.16 * var(--case-unit))">
+            <div data-node-id="165:370" class="case-pain-card case-pain-card--1" style="position: absolute; display: flex; height: calc(86.258 * var(--case-unit)); align-items: center; justify-content: center; left: calc(887.42 * var(--case-unit)); top: calc(890.82 * var(--case-unit)); width: calc(456.16 * var(--case-unit))">
               <div style="flex: none; --angle: -5.25deg; --skew: 0.98deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --sx: 1; --sy: 1">
                 <p style="word-break: break-word; font-family: var(--case-body); font-weight: 400; height: calc(45.042 * var(--case-unit)); line-height: normal; font-style: normal; position: relative; font-size: calc(32 * var(--case-unit)); color: #000; width: calc(453.17 * var(--case-unit))">原有购票入口隐蔽，难以感知</p>
               </div>
             </div>
           </div>
           <div data-node-id="165:371" style="display: contents">
-            <div data-node-id="165:372" style="position: absolute; display: flex; height: calc(368.496 * var(--case-unit)); align-items: center; justify-content: center; left: calc(781 * var(--case-unit)); top: calc(1256 * var(--case-unit)); width: calc(740.433 * var(--case-unit))">
+            <div data-node-id="165:372" class="case-pain-card case-pain-card--3" data-pain-drop="3" style="position: absolute; display: flex; height: calc(368.496 * var(--case-unit)); align-items: center; justify-content: center; left: calc(781 * var(--case-unit)); top: calc(1256 * var(--case-unit)); width: calc(740.433 * var(--case-unit))">
               <div style="flex: none; --angle: -5.25deg; --skew: 0.98deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --sx: 1; --sy: 1">
                 <div style="background-color: #fff9d4; border-width: calc(21 * var(--case-unit)); border-color: #fd0; border-style: solid; height: calc(305.286 * var(--case-unit)); position: relative; border-radius: calc(48 * var(--case-unit)); width: calc(710.257 * var(--case-unit))"></div>
               </div>
             </div>
-            <div data-node-id="165:373" style="position: absolute; display: flex; height: calc(99.673 * var(--case-unit)); align-items: center; justify-content: center; left: calc(930.72 * var(--case-unit)); top: calc(1364.7 * var(--case-unit)); width: calc(366.345 * var(--case-unit))">
+            <div data-node-id="165:373" class="case-pain-card case-pain-card--3" style="position: absolute; display: flex; height: calc(99.673 * var(--case-unit)); align-items: center; justify-content: center; left: calc(930.72 * var(--case-unit)); top: calc(1364.7 * var(--case-unit)); width: calc(366.345 * var(--case-unit))">
               <div style="flex: none; --angle: -5.25deg; --skew: 0.98deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --sx: 1; --sy: 1">
                 <p style="word-break: break-word; font-family: var(--case-heading); font-weight: 900; height: calc(67.063 * var(--case-unit)); line-height: normal; font-style: normal; position: relative; font-size: calc(48 * var(--case-unit)); color: #000; width: calc(360.575 * var(--case-unit))">体验竞争力弱</p>
               </div>
             </div>
-            <div data-node-id="165:374" style="position: absolute; display: flex; height: calc(86.258 * var(--case-unit)); align-items: center; justify-content: center; left: calc(939.42 * var(--case-unit)); top: calc(1435.82 * var(--case-unit)); width: calc(456.16 * var(--case-unit))">
+            <div data-node-id="165:374" class="case-pain-card case-pain-card--3" style="position: absolute; display: flex; height: calc(86.258 * var(--case-unit)); align-items: center; justify-content: center; left: calc(939.42 * var(--case-unit)); top: calc(1435.82 * var(--case-unit)); width: calc(456.16 * var(--case-unit))">
               <div style="flex: none; --angle: -5.25deg; --skew: 0.98deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --sx: 1; --sy: 1">
                 <p style="word-break: break-word; font-family: var(--case-body); font-weight: 400; height: calc(45.042 * var(--case-unit)); line-height: normal; font-style: normal; position: relative; font-size: calc(32 * var(--case-unit)); color: #000; width: calc(453.17 * var(--case-unit))">公共交通路线详情与实时出行信息有待完善</p>
               </div>
             </div>
           </div>
           <div data-node-id="165:375" style="display: contents">
-            <div data-node-id="165:376" style="position: absolute; background-color: #fd0; height: calc(78 * var(--case-unit)); left: calc(428 * var(--case-unit)); border-radius: calc(24 * var(--case-unit)); top: calc(626 * var(--case-unit)); width: calc(222 * var(--case-unit))"></div>
-            <p data-node-id="165:377" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 500; line-height: normal; left: calc(483 * var(--case-unit)); font-style: normal; font-size: calc(28 * var(--case-unit)); color: #000; top: calc(647 * var(--case-unit)); white-space: nowrap">用户痛点</p>
+            <div data-node-id="165:376" class="case-pain-ui" style="position: absolute; background-color: #fd0; height: calc(78 * var(--case-unit)); left: calc(428 * var(--case-unit)); border-radius: calc(24 * var(--case-unit)); top: calc(626 * var(--case-unit)); width: calc(222 * var(--case-unit))"></div>
+            <p data-node-id="165:377" class="case-pain-ui" style="word-break: break-word; position: absolute; font-family: var(--case-body); font-weight: 500; line-height: normal; left: calc(483 * var(--case-unit)); font-style: normal; font-size: calc(28 * var(--case-unit)); color: #000; top: calc(647 * var(--case-unit)); white-space: nowrap">用户痛点</p>
           </div>
           <div data-node-id="165:389" style="display: contents">
-            <div data-node-id="165:378" data-name="image 2" style="position: absolute; height: calc(1092 * var(--case-unit)); left: calc(149.24 * var(--case-unit)); top: calc(746 * var(--case-unit)); width: calc(430.529 * var(--case-unit))">
+            <div data-node-id="165:378" class="case-pain-ui" data-name="image 2" style="position: absolute; height: calc(1092 * var(--case-unit)); left: calc(149.24 * var(--case-unit)); top: calc(746 * var(--case-unit)); width: calc(430.529 * var(--case-unit))">
               <img alt="改版前的 99 App 首页，地铁购票入口位于右上角" src="src/projects/brazil-metro/d6d1ba75f8378e0c.png" style="position: absolute; inset: 0; max-width: none; object-fit: cover; pointer-events: none; width: 100%; height: 100%" decoding="async" loading="lazy">
             </div>
-            <div data-node-id="165:380" style="position: absolute; border-color: #f61515; border-width: calc(2.371 * var(--case-unit)); border-style: solid; height: calc(47.427 * var(--case-unit)); left: calc(480.04 * var(--case-unit)); top: calc(802.91 * var(--case-unit)); width: calc(87.739 * var(--case-unit))"></div>
+            <div data-node-id="165:380" class="case-pain-ui" style="position: absolute; border-color: #f61515; border-width: calc(2.371 * var(--case-unit)); border-style: solid; height: calc(47.427 * var(--case-unit)); left: calc(480.04 * var(--case-unit)); top: calc(802.91 * var(--case-unit)); width: calc(87.739 * var(--case-unit))"></div>
           </div>
-          <p data-node-id="165:379" style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: 0; left: calc(295 * var(--case-unit)); font-style: normal; font-size: calc(64 * var(--case-unit)); color: #000; top: calc(2038 * var(--case-unit)); width: calc(1426 * var(--case-unit))"><span style="line-height: normal">如何让用户更容易</span><span style="line-height: normal; color: #fd0">发现公共交通</span><span style="line-height: normal">、更高效地完成出行决策，并</span><span style="line-height: normal; color: #fd0">提高购票转化率？</span></p>
-          <div data-node-id="165:384" style="position: absolute; left: calc(1282 * var(--case-unit)); width: calc(119 * var(--case-unit)); height: calc(119 * var(--case-unit)); top: calc(1857 * var(--case-unit))">
+          <p data-node-id="165:379" class="case-pain-question" data-pain-question style="word-break: break-word; position: absolute; font-family: var(--case-heading); font-weight: 900; line-height: 0; left: calc(295 * var(--case-unit)); font-style: normal; font-size: calc(64 * var(--case-unit)); color: #000; top: calc(2038 * var(--case-unit)); width: calc(1426 * var(--case-unit))"><span style="line-height: normal">如何让用户更容易</span><span style="line-height: normal; color: #fd0">发现公共交通</span><span style="line-height: normal">、更高效地完成出行决策，并</span><span style="line-height: normal; color: #fd0">提高购票转化率？</span></p>
+          <a data-node-id="165:384" class="case-next-strategy" href="#strategy" aria-label="继续到设计策略" style="position: absolute; left: calc(1282 * var(--case-unit)); width: calc(119 * var(--case-unit)); height: calc(119 * var(--case-unit)); top: calc(1857 * var(--case-unit))">
             <img alt="" src="src/projects/brazil-metro/c20e26e49ac440ee.svg" style="position: absolute; display: block; inset: 0; max-width: none; width: 100%; height: 100%" decoding="async" loading="lazy">
-          </div>
-          <div data-node-id="165:387" style="position: absolute; display: flex; height: calc(65.622 * var(--case-unit)); align-items: center; justify-content: center; left: calc(1308 * var(--case-unit)); top: calc(1880 * var(--case-unit)); width: calc(65.638 * var(--case-unit))">
+          </a>
+          <div data-node-id="165:387" class="case-next-strategy-icon" aria-hidden="true" style="position: absolute; display: flex; height: calc(65.622 * var(--case-unit)); align-items: center; justify-content: center; left: calc(1308 * var(--case-unit)); top: calc(1880 * var(--case-unit)); width: calc(65.638 * var(--case-unit))">
             <div style="flex: none; --angle: -136.02deg; transform: translate(var(--tx), var(--ty)) rotate(var(--angle)) skewX(var(--skew)) scale(var(--sx), var(--sy)); --tx: 0; --ty: 0; --skew: 0deg; --sx: 1; --sy: 1">
               <div style="height: calc(46.088 * var(--case-unit)); position: relative; width: calc(46.742 * var(--case-unit))">
                 <div style="position: absolute; inset: 2.84% 6.51% 7.09% 3.19%">
@@ -475,7 +482,7 @@
               </div>
             </div>
           </div>
-          <div data-node-id="165:388" data-name="Rectangle" style="position: absolute; inset: 33.6% 12.86% 54.91% 77.45%">
+          <div data-node-id="165:388" class="case-pain-card case-pain-card--1" data-name="Rectangle" style="position: absolute; inset: 33.6% 12.86% 54.91% 77.45%">
             <div style="position: absolute; inset: 0; overflow: hidden; pointer-events: none">
               <img alt="" src="src/projects/brazil-metro/0970411009c033fe.png" style="position: absolute; left: 0; max-width: none; width: 100%; height: 100%; top: 0" decoding="async" loading="lazy">
             </div>
@@ -484,12 +491,17 @@
       </div>
       <div class="case-reading">
         <h2>现状痛点</h2>
-        <p>随着 99 平台向公共交通领域拓展，地铁购票业务虽已上线，但原有功能入口、信息组织及服务链路尚未充分融入用户的日常出行场景，导致新业务曝光不足、用户决策成本较高，限制了业务增长与整体出行体验的提升。</p><img class="case-old-screen" src="src/projects/brazil-metro/d6d1ba75f8378e0c.png" alt="改版前的 99 App 首页，地铁购票入口位于右上角" loading="lazy">
+        <p>随着 99 平台向公共交通领域拓展，地铁购票业务虽已上线，但原有功能入口、信息组织及服务链路尚未充分融入用户的日常出行场景，导致新业务曝光不足、用户决策成本较高，限制了业务增长与整体出行体验的提升。</p><button class="case-folder case-folder--mobile" type="button" aria-label="展开现状痛点" aria-expanded="true">
+          <img src="src/projects/brazil-metro/a204b35ce60af0a1.png" alt="" width="126" height="102" loading="lazy">
+        </button>
+        <img class="case-old-screen case-pain-ui" src="src/projects/brazil-metro/d6d1ba75f8378e0c.png" alt="改版前的 99 App 首页，地铁购票入口位于右上角" loading="lazy">
         <div class="case-mobile-cards">
-          <article><h3>新业务曝光不足</h3><p>原有购票入口隐蔽，难以感知</p></article>
-          <article><h3>服务链路缺乏协同</h3><p>路线、购票、乘车未形成连贯的服务</p></article>
-          <article><h3>体验竞争力弱</h3><p>公共交通路线详情与实时出行信息有待完善</p></article>
-        </div><p>如何让用户更容易 发现公共交通 、更高效地完成出行决策，并 提高购票转化率？</p>
+          <article class="case-pain-card case-pain-card--1" data-pain-drop="1"><h3>新业务曝光不足</h3><p>原有购票入口隐蔽，难以感知</p></article>
+          <article class="case-pain-card case-pain-card--2" data-pain-drop="2"><h3>服务链路缺乏协同</h3><p>路线、购票、乘车未形成连贯的服务</p></article>
+          <article class="case-pain-card case-pain-card--3" data-pain-drop="3"><h3>体验竞争力弱</h3><p>公共交通路线详情与实时出行信息有待完善</p></article>
+        </div><p class="case-pain-question" data-pain-question>如何让用户更容易<strong>发现公共交通</strong>、更高效地完成出行决策，并<strong>提高购票转化率？</strong>
+          <a class="case-next-strategy--mobile" href="#strategy" aria-label="继续到设计策略">↓</a>
+        </p>
       </div>
     </section>
 

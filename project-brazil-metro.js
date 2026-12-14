@@ -82,19 +82,18 @@ layoutSwitch.addEventListener("click", () => {
   queueReadingPosition();
 });
 
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add("case-in-view");
-      observer.unobserve(entry.target);
+// Match the other cases' cover zoom on browsers without a shared transition.
+if ("onpagereveal" in window) {
+  window.addEventListener("pagereveal", (event) => {
+    if (!event.viewTransition) {
+      document.documentElement.classList.add("enter-zoom");
+      return;
     }
-  }, { rootMargin: "0px 0px -10% 0px" });
-
-  for (const section of sections.slice(1)) {
-    section.classList.add("case-animate");
-    observer.observe(section);
-  }
+    event.viewTransition.ready.catch(() => {});
+    event.viewTransition.finished.catch(() => {});
+  }, { once: true });
+} else {
+  document.documentElement.classList.add("enter-zoom");
 }
 
 let gallery = [];
@@ -146,3 +145,42 @@ lightbox.addEventListener("close", () => {
   lightboxImage.removeAttribute("src");
   opener?.focus({ preventScroll: true });
 });
+
+const painSection = document.querySelector(".case-section--pain-points");
+const folders = Array.from(painSection.querySelectorAll(".case-folder"));
+const painHighlights = painSection.querySelectorAll("[data-pain-drop], [data-pain-question]");
+const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)");
+
+if (motionPreference.matches && "IntersectionObserver" in window) {
+  painSection.classList.add("case-pain-motion");
+  for (const folder of folders) folder.setAttribute("aria-expanded", "false");
+
+  const painSequence = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (entry.target.matches(".case-folder")) {
+        entry.target.click();
+      } else if (entry.target.dataset.painDrop) {
+        if (!painSection.classList.contains("case-pain-open")) openPainPoints();
+        painSection.classList.add("case-pain-drop--" + entry.target.dataset.painDrop);
+      } else {
+        painSection.classList.add("case-pain-question-in");
+      }
+    }
+  }, { rootMargin: "0px 0px -14% 0px" });
+
+  function openPainPoints() {
+    painSection.classList.add("case-pain-open");
+    for (const folder of folders) {
+      folder.setAttribute("aria-expanded", "true");
+      painSequence.unobserve(folder);
+    }
+  }
+
+  for (const folder of folders) {
+    folder.addEventListener("click", openPainPoints, { once: true });
+    painSequence.observe(folder);
+  }
+  for (const highlight of painHighlights) painSequence.observe(highlight);
+}
