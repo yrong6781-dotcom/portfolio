@@ -2359,6 +2359,13 @@ body.has-announcement {
     grid-column: span 2
 }
 
+/* Balance the desktop grid when exactly four projects are visible. */
+@media screen and (min-width:1101px) {
+    .projects-grid:has(> .project-card:nth-child(4):last-child) > .project-card {
+        grid-column: span 3
+    }
+}
+
 /* tablets / small laptops: two per row */
 @media screen and (min-width:769px) and (max-width:1100px) {
     .projects-grid > .project-card {
